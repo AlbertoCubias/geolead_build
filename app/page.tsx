@@ -1,58 +1,27 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
 import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
-import Link from "next/link";
-import { Suspense } from "react";
+import GeoLeadDashboard from "@/components/geolead-dashboard";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
+    <main className="min-h-screen bg-[#071411] text-[#e8f3e9]">
+      <header className="flex h-[72px] items-center justify-between border-b border-white/10 bg-[#0b1c17]/95 px-5 sm:px-8">
+        <div className="flex items-center gap-3">
+          <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#a8e063] text-[#142718] shadow-[0_0_24px_rgba(168,224,99,.22)]">
+            <span className="text-lg font-black tracking-tighter">G</span>
           </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          <Hero />
-          <main className="flex-1 flex flex-col gap-6 px-4">
-            <h2 className="font-medium text-xl mb-4">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
+          <div>
+            <div className="text-[15px] font-semibold tracking-tight">GeoLead</div>
+            <div className="hidden text-[10px] uppercase tracking-[.2em] text-[#a8e063]/70 sm:block">Satellite intelligence</div>
+          </div>
         </div>
-
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
-          </p>
-          <ThemeSwitcher />
-        </footer>
-      </div>
+        <nav className="hidden items-center gap-8 text-sm text-[#a8b8ad] md:flex">
+          <a className="text-[#e8f3e9]" href="#analyzer">Analyzer</a>
+          <a className="transition hover:text-[#a8e063]" href="#history">History</a>
+          <a className="transition hover:text-[#a8e063]" href="#about">About</a>
+        </nav>
+        <div className="flex items-center gap-3"><AuthButton /></div>
+      </header>
+      <GeoLeadDashboard />
     </main>
   );
 }
