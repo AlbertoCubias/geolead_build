@@ -16,8 +16,15 @@ export const properties = [
 
 const Button = ({ children, primary = false, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { primary?: boolean }) => <button {...props} className={`inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-bold transition ${primary ? "bg-[#013626] text-white hover:bg-[#1e4d3b]" : "border border-[#c0c9c2] bg-white text-[#1a1c1a] hover:bg-[#f3f4f1]"}`}>{children}</button>;
 
+function AnalysisSummary() {
+  const [analysis, setAnalysis] = useState<string | null>(null);
+  useEffect(() => setAnalysis(sessionStorage.getItem("geolead_analysis")), []);
+  if (!analysis) return null;
+  return <section className="mx-auto w-full max-w-[1120px] px-6 pt-6"><div className="rounded-xl border border-[#c0c9c2] bg-[#e7f2ea] p-5"><div className="mb-1 text-xs font-bold uppercase tracking-wide text-[#1b6b46]">OpenAI image analysis</div><p className="whitespace-pre-wrap text-sm leading-6 text-[#1a2c23]">{analysis}</p></div></section>;
+}
+
 export function BrandHeader({ step = 1 }: { step?: number }) {
-  return <header className="border-b border-[#c0c9c2] bg-white"><div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-6 py-4"><Link href="/" className="flex items-center gap-2"><Satellite size={24} className="text-[#013626]" /><span className="font-archivo text-lg font-semibold">GeoLead_Build</span></Link><nav className="hidden items-center gap-2 text-xs font-bold sm:flex"><span className={step === 1 ? "text-[#013626]" : "text-[#414944]"}>1. Category</span><span>/</span><span className={step === 2 ? "text-[#013626]" : "text-[#414944]"}>2. Property</span><span>/</span><span className={step === 3 ? "text-[#013626]" : "text-[#414944]"}>3. Report</span></nav><span className="w-20" /></div></header>;
+  return <><header className="border-b border-[#c0c9c2] bg-white"><div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-6 py-4"><Link href="/" className="flex items-center gap-2"><Satellite size={24} className="text-[#013626]" /><span className="font-archivo text-lg font-semibold">GeoLead_Build</span></Link><nav className="hidden items-center gap-2 text-xs font-bold sm:flex"><span className={step === 1 ? "text-[#013626]" : "text-[#414944]"}>1. Category</span><span>/</span><span className={step === 2 ? "text-[#013626]" : "text-[#414944]"}>2. Property</span><span>/</span><span className={step === 3 ? "text-[#013626]" : "text-[#414944]"}>3. Report</span></nav><span className="w-20" /></div></header><AnalysisSummary /></>;
 }
 
 export function TargetSelection() {

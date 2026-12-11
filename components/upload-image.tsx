@@ -49,9 +49,22 @@ export function UploadImage() {
     const storage = supabase.storage.from("sat_img");
     const { data: publicImage } = storage.getPublicUrl(path);
     const { data: signedImage } = await storage.createSignedUrl(path, 3600);
-    sessionStorage.setItem("geolead_uploaded_image", signedImage?.signedUrl ?? publicImage.publicUrl);
+    const imageUrl = signedImage?.signedUrl ?? publicImage.publicUrl;
+    const analysisResponse = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ imageUrl, target }),
+    });
+    const analysisResult = (await analysisResponse.json()) as { analysis?: string; error?: string };
+    if (!analysisResponse.ok || !analysisResult.analysis) {
+      setError(analysisResult.error ?? "The image could not be analyzed.");
+      setIsUploading(false);
+      return;
+    }
+    sessionStorage.setItem("geolead_uploaded_image", imageUrl);
     sessionStorage.setItem("geolead_uploaded_name", file.name);
     sessionStorage.setItem("geolead_uploaded_path", path);
+    sessionStorage.setItem("geolead_analysis", analysisResult.analysis);
     router.push(`/analysis-result?property=upload&target=${target}`);
   }
 
