@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Sprout, Home, Mail, Lock, Eye, EyeOff, Satellite } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export const properties = [
   { id: "1", address: "412 Oakridge Ave", parcel: "GL-1042", city: "Austin, TX", coords: "30.2672° N, 97.7431° W", image: "https://lh3.googleusercontent.com/aida/ALJJyrCzmpeJKgryQY1yLalKlDhlQvb-MAmywvoxu4yd4Pqy6ASi99Ia9x3UrgFrgiX8AUdwHv3Sl-aCO0JgD54OxfLTYCin6jAAGrGVhUG_D79JEiPdneuC_Cu4lBolPjIiLAOSnZwFem9w-O28BZJ9wEtbF1Qv7hFkz255O05Fvf0lXnXlGt6P8vQT6R0CSR_DJ8yMYhOh9EQ2uoznUAz2V-Tnfq91hZt9SxzoctlLms79FGnhxuKVAg" },
@@ -53,13 +53,18 @@ export function SignInForm() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
   async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
     setIsLoading(true);
     const { error: authError } = await createClient().auth.signInWithPassword({ email, password });
     if (authError) setError(authError.message);
-    else router.push("/");
+    else {
+      const nextPath = searchParams.get("next");
+      router.push(nextPath?.startsWith("/") ? nextPath : "/");
+      router.refresh();
+    }
     setIsLoading(false);
   }
   return <div className="flex min-h-screen items-center justify-center bg-[#f9faf6] px-6 py-12 text-[#1a1c1a]"><div className="flex w-full max-w-[420px] flex-col gap-8"><header className="flex flex-col items-center gap-2 text-center"><div className="grid h-12 w-12 place-items-center rounded-xl bg-[#013626] text-white"><Satellite size={25} /></div><h1 className="font-archivo text-[28px] font-semibold">GeoLead_Build</h1><p className="text-sm text-[#414944]">Sign in to analyze residential satellite imagery for roof and yard condition.</p></header><section className="rounded-xl border border-[#c0c9c2] bg-white p-8"><form className="flex flex-col gap-4" onSubmit={handleLogin}><label className="text-xs font-bold">Work email<div className="relative mt-1"><Mail className="absolute left-3 top-3.5 text-[#414944]" size={18} /><input name="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@company.com" className="w-full rounded-lg border border-[#c0c9c2] py-3 pl-11 pr-3 text-sm outline-none focus:border-[#013626]" /></div></label><label className="text-xs font-bold">Password<div className="relative mt-1"><Lock className="absolute left-3 top-3.5 text-[#414944]" size={18} /><input name="password" type={showPassword ? "text" : "password"} required value={password} onChange={(event) => setPassword(event.target.value)} className="w-full rounded-lg border border-[#c0c9c2] px-11 py-3 text-sm outline-none focus:border-[#013626]" /><button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3.5 text-[#414944]" aria-label="Toggle password visibility">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div></label>{error && <p className="text-sm text-[#ba1a1a]">{error}</p>}<Button primary type="submit" disabled={isLoading}>{isLoading ? "Signing in..." : "Sign in with Supabase"}</Button></form><div className="mt-6 flex justify-between border-t border-[#c0c9c2] pt-4 text-xs text-[#414944]"><span>Supabase Auth</span><span className="font-mono">Next.js + Vercel</span></div></section></div></div>;
