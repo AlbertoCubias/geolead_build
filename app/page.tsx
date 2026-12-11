@@ -1,5 +1,6 @@
 import { AuthButton } from "@/components/auth-button";
 import GeoLeadDashboard from "@/components/geolead-dashboard";
+import { Suspense } from "react";
 
 export default function Home() {
   return (
@@ -19,7 +20,7 @@ export default function Home() {
           <a className="transition hover:text-[#a8e063]" href="#history">History</a>
           <a className="transition hover:text-[#a8e063]" href="#about">About</a>
         </nav>
-        <div className="flex items-center gap-3"><AuthButton /></div>
+        <div className="flex items-center gap-3"><Suspense fallback={<div className="h-8 w-20 animate-pulse rounded-md bg-white/10" />}><AuthButton /></Suspense></div>
       </header>
       <GeoLeadDashboard />
     </main>
