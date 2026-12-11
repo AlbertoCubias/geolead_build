@@ -66,4 +66,8 @@
     @apply bg-background text-foreground;
     background: #071411;
   }
+
+  .font-archivo { font-family: var(--font-archivo), sans-serif; }
+  .font-lato { font-family: var(--font-lato), sans-serif; }
+  .font-mono { font-family: var(--font-source-code-pro), monospace; }
 }
