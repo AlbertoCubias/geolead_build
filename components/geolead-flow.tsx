@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Sprout, Home, Mail, Lock, Eye, EyeOff, Satellite, LogOut } from "lucide-react";
+import { ArrowLeft, Sprout, Home, Mail, Lock, Eye, EyeOff, Satellite } from "lucide-react";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
+import { LogoutButton } from "@/components/logout-button";
 
 export const properties = [
   { id: "1", address: "412 Oakridge Ave", parcel: "GL-1042", city: "Austin, TX", coords: "30.2672° N, 97.7431° W", image: "https://lh3.googleusercontent.com/aida/ALJJyrCzmpeJKgryQY1yLalKlDhlQvb-MAmywvoxu4yd4Pqy6ASi99Ia9x3UrgFrgiX8AUdwHv3Sl-aCO0JgD54OxfLTYCin6jAAGrGVhUG_D79JEiPdneuC_Cu4lBolPjIiLAOSnZwFem9w-O28BZJ9wEtbF1Qv7hFkz255O05Fvf0lXnXlGt6P8vQT6R0CSR_DJ8yMYhOh9EQ2uoznUAz2V-Tnfq91hZt9SxzoctlLms79FGnhxuKVAg" },
@@ -17,7 +18,7 @@ export const properties = [
 const Button = ({ children, primary = false, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { primary?: boolean }) => <button {...props} className={`inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-bold transition ${primary ? "bg-[#013626] text-white hover:bg-[#1e4d3b]" : "border border-[#c0c9c2] bg-white text-[#1a1c1a] hover:bg-[#f3f4f1]"}`}>{children}</button>;
 
 export function BrandHeader({ step = 1 }: { step?: number }) {
-  return <header className="border-b border-[#c0c9c2] bg-white"><div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-6 py-4"><Link href="/" className="flex items-center gap-2"><Satellite size={24} className="text-[#013626]" /><span className="font-archivo text-lg font-semibold">GeoLead_Build</span></Link><nav className="hidden items-center gap-2 text-xs font-bold sm:flex"><span className={step === 1 ? "text-[#013626]" : "text-[#414944]"}>1. Category</span><span>/</span><span className={step === 2 ? "text-[#013626]" : "text-[#414944]"}>2. Property</span><span>/</span><span className={step === 3 ? "text-[#013626]" : "text-[#414944]"}>3. Report</span></nav><Link href="/auth/login" className="inline-flex items-center gap-2 rounded-lg border border-[#c0c9c2] px-4 py-2 text-xs font-bold hover:bg-[#f3f4f1]"><LogOut size={15} /> Sign out</Link></div></header>;
+  return <header className="border-b border-[#c0c9c2] bg-white"><div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-6 py-4"><Link href="/" className="flex items-center gap-2"><Satellite size={24} className="text-[#013626]" /><span className="font-archivo text-lg font-semibold">GeoLead_Build</span></Link><nav className="hidden items-center gap-2 text-xs font-bold sm:flex"><span className={step === 1 ? "text-[#013626]" : "text-[#414944]"}>1. Category</span><span>/</span><span className={step === 2 ? "text-[#013626]" : "text-[#414944]"}>2. Property</span><span>/</span><span className={step === 3 ? "text-[#013626]" : "text-[#414944]"}>3. Report</span></nav><LogoutButton className="h-auto rounded-lg border border-[#c0c9c2] bg-white px-4 py-2 text-xs font-bold text-[#1a1c1a] shadow-none hover:bg-[#f3f4f1]" /></div></header>;
 }
 
 export function TargetSelection() {
